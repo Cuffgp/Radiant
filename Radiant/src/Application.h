@@ -4,6 +4,8 @@
 #include "Window.h"
 #include "VulkanRenderer.h"
 #include "VulkanPipeline.h"
+#include "VulkanIndexBuffer.h"
+#include "VulkanVertexBuffer.h"
 
 namespace Radiant {
 
@@ -24,6 +26,8 @@ namespace Radiant {
 		Scope<Window> m_Window;
 		Scope<VulkanRenderer> m_Renderer;
 		Scope<VulkanPipeline> m_Pipeline;
+		Scope<VulkanVertexBuffer> m_VertexBuffer;
+		Scope<VulkanIndexBuffer> m_IndexBuffer;
 
 	};
 

@@ -21,6 +21,10 @@ namespace Radiant {
 		GLFWwindow* GetWindowPointer() { return m_Window; }
 
 		void SetResizeCallback(const WindowResizeFunction& function) { m_Data.ResizeCallback = function; }
+
+		uint32_t Width() { return m_Data.Width; }
+		uint32_t Height() { return m_Data.Height; }
+		float AspectRatio() { return (float)m_Data.Width / (float)m_Data.Height; }
 	private:
 		struct WindowData
 		{

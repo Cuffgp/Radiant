@@ -111,13 +111,27 @@ namespace Radiant {
 			.pDynamicStates = dynamicStates.data()
 		};
 
+		// ---- Hard code vertex imput
+
+		VkVertexInputBindingDescription vertexBinding
+		{
+			 .binding = 0,
+			 .stride = 5*sizeof(float),
+			 .inputRate = VK_VERTEX_INPUT_RATE_VERTEX
+		};
+		std::vector<VkVertexInputAttributeDescription> vertexAttributes
+		{
+			{.location = 0, .binding = 0, .format = VK_FORMAT_R32G32_SFLOAT, .offset = 0}, //Position
+			{.location = 1, .binding = 0, .format = VK_FORMAT_R32G32B32_SFLOAT, .offset = 8}, //Colour
+		};
+
 		VkPipelineVertexInputStateCreateInfo vertexInputInfo
 		{
 			.sType = VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO,
-			.vertexBindingDescriptionCount = 0,
-			.pVertexBindingDescriptions = nullptr,
-			.vertexAttributeDescriptionCount = 0,
-			.pVertexAttributeDescriptions = nullptr // Optional
+			.vertexBindingDescriptionCount = 1,
+			.pVertexBindingDescriptions = &vertexBinding,
+			.vertexAttributeDescriptionCount = static_cast<uint32_t>(vertexAttributes.size()),
+			.pVertexAttributeDescriptions = vertexAttributes.data(),
 		};
 
 		// ---- End hard coded

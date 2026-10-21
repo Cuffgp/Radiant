@@ -26,6 +26,11 @@ namespace Radiant {
 		VkQueue GraphicsQueue() { return m_GraphicsQueue; }
 		VkCommandPool CommandPool() { return m_CommandPool; }
 
+		// Helper Functions
+		VkCommandBuffer BeginSingleTimeCommands();
+		void EndSingleTimeCommands(VkCommandBuffer commandBuffer);
+		void CopyBuffer(VkBuffer srcBuffer, VkBuffer dstBuffer, VkDeviceSize size);
+
 	private:
 		VulkanDevice();
 		~VulkanDevice();

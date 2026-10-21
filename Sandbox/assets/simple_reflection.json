@@ -17,13 +17,48 @@
                 "kind": "none",
                 "parameters": [
                     {
-                        "name": "vid",
-                        "semanticName": "SV_VERTEXID",
+                        "name": "input",
+                        "stage": "vertex",
+                        "binding": {"kind": "varyingInput", "index": 0, "count": 2},
                         "type": {
-                            "kind": "scalar",
-                            "scalarType": "uint32",
+                            "kind": "struct",
+                            "name": "VSInput",
+                            "fields": [
+                                {
+                                    "name": "Pos",
+                                    "type": {
+                                        "kind": "vector",
+                                        "elementCount": 2,
+                                        "elementType": {
+                                            "kind": "scalar",
+                                            "scalarType": "float32"
+                                        },
+                                        "sizes": [
+                                            {"kind": "varyingInput", "value": 1}
+                                        ]
+                                    },
+                                    "stage": "vertex",
+                                    "binding": {"kind": "varyingInput", "index": 0}
+                                },
+                                {
+                                    "name": "Colour",
+                                    "type": {
+                                        "kind": "vector",
+                                        "elementCount": 3,
+                                        "elementType": {
+                                            "kind": "scalar",
+                                            "scalarType": "float32"
+                                        },
+                                        "sizes": [
+                                            {"kind": "varyingInput", "value": 1}
+                                        ]
+                                    },
+                                    "stage": "vertex",
+                                    "binding": {"kind": "varyingInput", "index": 1}
+                                }
+                            ],
                             "sizes": [
-
+                                {"kind": "varyingInput", "value": 2}
                             ]
                         }
                     }
@@ -31,13 +66,48 @@
             },
             "parameters": [
                 {
-                    "name": "vid",
-                    "semanticName": "SV_VERTEXID",
+                    "name": "input",
+                    "stage": "vertex",
+                    "binding": {"kind": "varyingInput", "index": 0, "count": 2},
                     "type": {
-                        "kind": "scalar",
-                        "scalarType": "uint32",
+                        "kind": "struct",
+                        "name": "VSInput",
+                        "fields": [
+                            {
+                                "name": "Pos",
+                                "type": {
+                                    "kind": "vector",
+                                    "elementCount": 2,
+                                    "elementType": {
+                                        "kind": "scalar",
+                                        "scalarType": "float32"
+                                    },
+                                    "sizes": [
+                                        {"kind": "varyingInput", "value": 1}
+                                    ]
+                                },
+                                "stage": "vertex",
+                                "binding": {"kind": "varyingInput", "index": 0}
+                            },
+                            {
+                                "name": "Colour",
+                                "type": {
+                                    "kind": "vector",
+                                    "elementCount": 3,
+                                    "elementType": {
+                                        "kind": "scalar",
+                                        "scalarType": "float32"
+                                    },
+                                    "sizes": [
+                                        {"kind": "varyingInput", "value": 1}
+                                    ]
+                                },
+                                "stage": "vertex",
+                                "binding": {"kind": "varyingInput", "index": 1}
+                            }
+                        ],
                         "sizes": [
-
+                            {"kind": "varyingInput", "value": 2}
                         ]
                     }
                 }
@@ -49,6 +119,21 @@
                     "kind": "struct",
                     "name": "VertexOutput",
                     "fields": [
+                        {
+                            "name": "sv_position",
+                            "type": {
+                                "kind": "vector",
+                                "elementCount": 4,
+                                "elementType": {
+                                    "kind": "scalar",
+                                    "scalarType": "float32"
+                                },
+                                "sizes": [
+
+                                ]
+                            },
+                            "semanticName": "SV_POSITION"
+                        },
                         {
                             "name": "color",
                             "type": {
@@ -64,21 +149,6 @@
                             },
                             "stage": "vertex",
                             "binding": {"kind": "varyingOutput", "index": 0}
-                        },
-                        {
-                            "name": "sv_position",
-                            "type": {
-                                "kind": "vector",
-                                "elementCount": 4,
-                                "elementType": {
-                                    "kind": "scalar",
-                                    "scalarType": "float32"
-                                },
-                                "sizes": [
-
-                                ]
-                            },
-                            "semanticName": "SV_POSITION"
                         }
                     ],
                     "sizes": [
@@ -105,6 +175,21 @@
                             "name": "VertexOutput",
                             "fields": [
                                 {
+                                    "name": "sv_position",
+                                    "type": {
+                                        "kind": "vector",
+                                        "elementCount": 4,
+                                        "elementType": {
+                                            "kind": "scalar",
+                                            "scalarType": "float32"
+                                        },
+                                        "sizes": [
+
+                                        ]
+                                    },
+                                    "semanticName": "SV_POSITION"
+                                },
+                                {
                                     "name": "color",
                                     "type": {
                                         "kind": "vector",
@@ -119,21 +204,6 @@
                                     },
                                     "stage": "fragment",
                                     "binding": {"kind": "varyingInput", "index": 0}
-                                },
-                                {
-                                    "name": "sv_position",
-                                    "type": {
-                                        "kind": "vector",
-                                        "elementCount": 4,
-                                        "elementType": {
-                                            "kind": "scalar",
-                                            "scalarType": "float32"
-                                        },
-                                        "sizes": [
-
-                                        ]
-                                    },
-                                    "semanticName": "SV_POSITION"
                                 }
                             ],
                             "sizes": [
@@ -153,6 +223,21 @@
                         "name": "VertexOutput",
                         "fields": [
                             {
+                                "name": "sv_position",
+                                "type": {
+                                    "kind": "vector",
+                                    "elementCount": 4,
+                                    "elementType": {
+                                        "kind": "scalar",
+                                        "scalarType": "float32"
+                                    },
+                                    "sizes": [
+
+                                    ]
+                                },
+                                "semanticName": "SV_POSITION"
+                            },
+                            {
                                 "name": "color",
                                 "type": {
                                     "kind": "vector",
@@ -167,21 +252,6 @@
                                 },
                                 "stage": "fragment",
                                 "binding": {"kind": "varyingInput", "index": 0}
-                            },
-                            {
-                                "name": "sv_position",
-                                "type": {
-                                    "kind": "vector",
-                                    "elementCount": 4,
-                                    "elementType": {
-                                        "kind": "scalar",
-                                        "scalarType": "float32"
-                                    },
-                                    "sizes": [
-
-                                    ]
-                                },
-                                "semanticName": "SV_POSITION"
                             }
                         ],
                         "sizes": [

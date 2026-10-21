@@ -1,4 +1,4 @@
-
+#pragma once
 #include "VulkanDevice.h"
 
 namespace Radiant {
