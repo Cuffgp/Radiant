@@ -10,6 +10,7 @@ namespace Radiant {
 		~VulkanPipeline();
 
 		void Bind(VkCommandBuffer buffer);
+		VkPipelineLayout GetLayout() { return m_PipelineLayout; }
 
 	private:
 

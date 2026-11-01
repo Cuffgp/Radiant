@@ -6,11 +6,18 @@
 #include "VulkanPipeline.h"
 #include "VulkanIndexBuffer.h"
 #include "VulkanVertexBuffer.h"
+#include "Camera.h"
 
 namespace Radiant {
 
 	class Application
 	{
+	public:
+		struct ShaderData {
+			glm::mat4 View;
+			glm::mat4 Projection;
+			glm::mat4 Transform;
+		};
 	public:
 		Application();
 		~Application();
@@ -23,11 +30,19 @@ namespace Radiant {
 		void OnWindowResize(uint32_t width, uint32_t height);
 	private:
 		inline static Application* s_Application;
+
+		float m_LastTime = 0.0f;
+
 		Scope<Window> m_Window;
 		Scope<VulkanRenderer> m_Renderer;
 		Scope<VulkanPipeline> m_Pipeline;
 		Scope<VulkanVertexBuffer> m_VertexBuffer;
 		Scope<VulkanIndexBuffer> m_IndexBuffer;
+
+		std::vector<Scope<VulkanBuffer>> m_UniformBuffers;
+
+		ShaderData m_ShaderData;
+		Camera m_Camera;
 
 	};
 

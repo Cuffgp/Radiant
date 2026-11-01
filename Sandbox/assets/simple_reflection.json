@@ -14,8 +14,76 @@
             "name": "vertMain",
             "stage": "vertex",
             "scope": {
-                "kind": "none",
+                "kind": "constantBuffer",
+                "binding": {"kind": "pushConstantBuffer", "index": 0},
                 "parameters": [
+                    {
+                        "name": "shaderData",
+                        "binding": {"kind": "uniform", "offset": 0, "size": 8, "elementStride": 0},
+                        "type": {
+                            "kind": "pointer",
+                            "valueType": {
+                                "kind": "struct",
+                                "name": "ShaderData",
+                                "fields": [
+                                    {
+                                        "name": "View",
+                                        "type": {
+                                            "kind": "matrix",
+                                            "rowCount": 4,
+                                            "columnCount": 4,
+                                            "elementType": {
+                                                "kind": "scalar",
+                                                "scalarType": "float32"
+                                            },
+                                            "sizes": [
+                                                {"kind": "uniform", "value": 64, "alignment": 4}
+                                            ]
+                                        },
+                                        "binding": {"kind": "uniform", "offset": 0, "size": 64, "elementStride": 0}
+                                    },
+                                    {
+                                        "name": "Projection",
+                                        "type": {
+                                            "kind": "matrix",
+                                            "rowCount": 4,
+                                            "columnCount": 4,
+                                            "elementType": {
+                                                "kind": "scalar",
+                                                "scalarType": "float32"
+                                            },
+                                            "sizes": [
+                                                {"kind": "uniform", "value": 64, "alignment": 4}
+                                            ]
+                                        },
+                                        "binding": {"kind": "uniform", "offset": 64, "size": 64, "elementStride": 0}
+                                    },
+                                    {
+                                        "name": "Transform",
+                                        "type": {
+                                            "kind": "matrix",
+                                            "rowCount": 4,
+                                            "columnCount": 4,
+                                            "elementType": {
+                                                "kind": "scalar",
+                                                "scalarType": "float32"
+                                            },
+                                            "sizes": [
+                                                {"kind": "uniform", "value": 64, "alignment": 4}
+                                            ]
+                                        },
+                                        "binding": {"kind": "uniform", "offset": 128, "size": 64, "elementStride": 0}
+                                    }
+                                ],
+                                "sizes": [
+                                    {"kind": "uniform", "value": 192, "alignment": 4}
+                                ]
+                            },
+                            "sizes": [
+                                {"kind": "uniform", "value": 8, "alignment": 8}
+                            ]
+                        }
+                    },
                     {
                         "name": "input",
                         "stage": "vertex",
@@ -65,6 +133,17 @@
                 ]
             },
             "parameters": [
+                {
+                    "name": "shaderData",
+                    "binding": {"kind": "uniform", "offset": 0, "size": 8, "elementStride": 0},
+                    "type": {
+                        "kind": "pointer",
+                        "valueType": "ShaderData",
+                        "sizes": [
+                            {"kind": "uniform", "value": 8, "alignment": 8}
+                        ]
+                    }
+                },
                 {
                     "name": "input",
                     "stage": "vertex",

@@ -25,6 +25,8 @@ namespace Radiant {
 		uint32_t Width() { return m_Data.Width; }
 		uint32_t Height() { return m_Data.Height; }
 		float AspectRatio() { return (float)m_Data.Width / (float)m_Data.Height; }
+		float Time() { return glfwGetTime(); }
+
 	private:
 		struct WindowData
 		{

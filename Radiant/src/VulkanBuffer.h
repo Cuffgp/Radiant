@@ -12,10 +12,15 @@ namespace Radiant {
 		void WriteToBuffer(void* data, uint32_t size);
 		void ReadFromBuffer(void* data, uint32_t size);
 		VkBuffer GetBuffer() { return m_Buffer; }
+		VkDeviceAddress Address() { return m_Address; }
+
+		void GetAddress();
 	private:
+
 		VkBuffer m_Buffer;
 		VmaAllocation m_Allocation;
 		VmaAllocationCreateFlags m_AllocationFlags;
+		VkDeviceAddress m_Address;
 	};
 
 }

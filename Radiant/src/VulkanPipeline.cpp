@@ -47,13 +47,20 @@ namespace Radiant {
 	{
 		auto device = VulkanDevice::Get().Device();
 
+		VkPushConstantRange pushConstant
+		{
+			.stageFlags = VK_SHADER_STAGE_VERTEX_BIT,
+			.offset = 0,
+			.size = 4 * 4 * sizeof(float) * 2 // 2 float4x4 matrices
+		};
+
 		VkPipelineLayoutCreateInfo pipelineLayoutInfo
 		{
 			.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO,
 			.setLayoutCount = 0, // Optional
 			.pSetLayouts = nullptr, // Optional
-			.pushConstantRangeCount = 0, // Optional
-			.pPushConstantRanges = nullptr // Optional
+			.pushConstantRangeCount = 1, // Optional
+			.pPushConstantRanges = &pushConstant // Optional
 		};
 
 		if (vkCreatePipelineLayout(device, &pipelineLayoutInfo, nullptr, &m_PipelineLayout) != VK_SUCCESS)

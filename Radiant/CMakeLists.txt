@@ -53,5 +53,5 @@ target_include_directories(Radiant
 		vendor/glfw-3.4/include
 		vendor/volk-1.4.350
 		vendor/VulkanMemoryAllocator-3.4.0/include
-		vendor/hlslpp-3.9/include
+		vendor/glm-1.0.3
 )

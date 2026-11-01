@@ -8,11 +8,18 @@ struct VertexOutput {
     float3 color;
 };
 
+struct ShaderData {
+    float4x4 View;
+    float4x4 Projection;
+    float4x4 Transform;
+}
+
 [shader("vertex")]
-VertexOutput vertMain(VSInput input) 
+VertexOutput vertMain(uniform ShaderData *shaderData, VSInput input) 
 {
     VertexOutput output;
-    output.sv_position = float4(input.Pos, 0.0, 1.0);
+    float4x4 a = mul(shaderData.Projection,mul(shaderData.View, shaderData.Transform));
+    output.sv_position = mul(a,float4(input.Pos, 0.0, 1.0));
     output.color = input.Colour;
     return output;
 }
