@@ -25,6 +25,8 @@ namespace Radiant {
 		VmaAllocator Allocator() { return m_Allocator; }
 		VkQueue GraphicsQueue() { return m_GraphicsQueue; }
 		VkCommandPool CommandPool() { return m_CommandPool; }
+		VkPhysicalDeviceProperties PhysicalDeviceProperties() { return m_PhysicalDeviceProperties; }
+		VkDescriptorPool DescriptorPool() { return m_DescriptorPool; }
 
 		// Helper Functions
 		VkCommandBuffer BeginSingleTimeCommands();
@@ -47,10 +49,12 @@ namespace Radiant {
 		VkInstance m_Instance;
 		VkDebugUtilsMessengerEXT m_DebugMessenger;
 		VkPhysicalDevice m_PhysicalDevice;
+		VkPhysicalDeviceProperties m_PhysicalDeviceProperties;
 		uint32_t m_GraphicsIndice;
 		VkQueue m_GraphicsQueue;
 		VkDevice m_Device;
 		VkCommandPool m_CommandPool;
+		VkDescriptorPool m_DescriptorPool;
 		VmaAllocator m_Allocator;
 
 	};

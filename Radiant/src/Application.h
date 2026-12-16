@@ -6,6 +6,7 @@
 #include "VulkanPipeline.h"
 #include "VulkanIndexBuffer.h"
 #include "VulkanVertexBuffer.h"
+#include "VulkanTexture.h"
 #include "Camera.h"
 
 namespace Radiant {
@@ -38,6 +39,8 @@ namespace Radiant {
 		Scope<VulkanPipeline> m_Pipeline;
 		Scope<VulkanVertexBuffer> m_VertexBuffer;
 		Scope<VulkanIndexBuffer> m_IndexBuffer;
+
+		Scope<VulkanTexture> m_Texture;
 
 		std::vector<Scope<VulkanBuffer>> m_UniformBuffers;
 

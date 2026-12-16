@@ -1,9 +1,11 @@
 #include "VulkanBuffer.h"
 
+#include "vulkan/vk_enum_string_helper.h"
+
 namespace Radiant {
 
 	VulkanBuffer::VulkanBuffer(uint32_t size, VkBufferUsageFlags usage, VmaAllocationCreateFlags allocationFlags)
-		: m_AllocationFlags(allocationFlags)
+		: m_AllocationFlags(allocationFlags), m_Size(size)
 	{
 
 		VkBufferCreateInfo bufferInfo

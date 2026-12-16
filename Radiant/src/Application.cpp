@@ -1,6 +1,8 @@
 
 #include "Application.h"
 
+#include "GLTFLoader.h"
+
 #include <filesystem>
 
 namespace Radiant {
@@ -13,7 +15,7 @@ namespace Radiant {
 		m_Window->SetResizeCallback(RD_BIND_FN(Application::OnWindowResize));
 
 		m_Renderer = CreateScope<VulkanRenderer>();
-		m_Pipeline = CreateScope<VulkanPipeline>("assets/simple_shader.spv");
+		m_Pipeline = CreateScope<VulkanPipeline>("assets/shaders/simple_shader.spv");
 
 		std::println("Current Path: {}", std::filesystem::current_path().string());
 
@@ -31,6 +33,10 @@ namespace Radiant {
 		{
 			0, 1, 2, 2, 3, 0
 		};
+
+		auto loader = GLTFLoader("assets/gltf/sponza/sponza.gltf");
+
+		m_Texture = CreateScope<VulkanTexture>("assets/textures/WoodFloor.png");
 
 		m_Camera = Camera(glm::vec3{ 0., 0., -4. }, glm::vec3{ 0., 0., 1. });
 
@@ -52,6 +58,8 @@ namespace Radiant {
 				VMA_ALLOCATION_CREATE_MAPPED_BIT);
 			buffer->GetAddress();
 		}
+
+		
 
 	}
 

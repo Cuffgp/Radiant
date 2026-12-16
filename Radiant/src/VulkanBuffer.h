@@ -16,7 +16,7 @@ namespace Radiant {
 
 		void GetAddress();
 	private:
-
+		uint32_t m_Size;
 		VkBuffer m_Buffer;
 		VmaAllocation m_Allocation;
 		VmaAllocationCreateFlags m_AllocationFlags;

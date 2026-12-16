@@ -16,6 +16,7 @@ set(VOLK_STATIC_DEFINES VK_USE_PLATFORM_WIN32_KHR)
 add_subdirectory(vendor/volk-1.4.350)
 
 add_subdirectory(vendor/VulkanMemoryAllocator-3.4.0)
+add_subdirectory(vendor/tinygltf-3.1.0)
 
 
 # Library
@@ -54,4 +55,6 @@ target_include_directories(Radiant
 		vendor/volk-1.4.350
 		vendor/VulkanMemoryAllocator-3.4.0/include
 		vendor/glm-1.0.3
+		vendor/stb
+		vendor/tinygltf-3.1.0
 )
