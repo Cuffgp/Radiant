@@ -6,7 +6,7 @@
 #include "VulkanPipeline.h"
 #include "VulkanIndexBuffer.h"
 #include "VulkanVertexBuffer.h"
-#include "VulkanTexture.h"
+#include "TextureArray.h"
 #include "Camera.h"
 
 namespace Radiant {
@@ -33,6 +33,7 @@ namespace Radiant {
 		inline static Application* s_Application;
 
 		float m_LastTime = 0.0f;
+		uint32_t m_FrameCount = 0;
 
 		Scope<Window> m_Window;
 		Scope<VulkanRenderer> m_Renderer;
@@ -40,7 +41,7 @@ namespace Radiant {
 		Scope<VulkanVertexBuffer> m_VertexBuffer;
 		Scope<VulkanIndexBuffer> m_IndexBuffer;
 
-		Scope<VulkanTexture> m_Texture;
+		Scope<TextureArray> m_Textures;
 
 		std::vector<Scope<VulkanBuffer>> m_UniformBuffers;
 

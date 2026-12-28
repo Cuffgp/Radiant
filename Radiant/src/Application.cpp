@@ -7,6 +7,13 @@
 
 namespace Radiant {
 
+	struct PushData
+	{
+		glm::mat4x4 Transform;
+		VkDeviceAddress Uniform;
+		uint32_t TexIndex;
+	};
+
 	Application::Application()
 	{
 		s_Application = this;
@@ -15,7 +22,7 @@ namespace Radiant {
 		m_Window->SetResizeCallback(RD_BIND_FN(Application::OnWindowResize));
 
 		m_Renderer = CreateScope<VulkanRenderer>();
-		m_Pipeline = CreateScope<VulkanPipeline>("assets/shaders/simple_shader.spv");
+		m_Pipeline = CreateScope<VulkanPipeline>("assets/shaders/texture_shader.spv");
 
 		std::println("Current Path: {}", std::filesystem::current_path().string());
 
@@ -23,10 +30,10 @@ namespace Radiant {
 
 		float QuadVertices[] = 
 		{
-			-0.5f, -0.5f, 1.0f, 0.0f, 0.0f,
-			 0.5f, -0.5f, 0.0f, 1.0f, 0.0f,
-			 0.5f,  0.5f, 0.0f, 0.0f, 1.0f,
-			-0.5f,  0.5f, 1.0f, 1.0f, 1.0f
+			-0.5f, -0.5f, 1.0f, 0.0f,
+			 0.5f, -0.5f, 0.0f, 0.0f,
+			 0.5f,  0.5f, 0.0f, 1.0f,
+			-0.5f,  0.5f, 1.0f, 1.0f,
 		};
 
 		uint32_t QuadIndices[] = 
@@ -34,9 +41,15 @@ namespace Radiant {
 			0, 1, 2, 2, 3, 0
 		};
 
-		auto loader = GLTFLoader("assets/gltf/sponza/sponza.gltf");
+		//auto loader = GLTFLoader("assets/gltf/Lantern.glb");
 
-		m_Texture = CreateScope<VulkanTexture>("assets/textures/WoodFloor.png");
+		auto textures = std::vector<std::string> 
+		{	  "assets/textures/Wood_01.png",
+			  "assets/textures/Wood_02.png",
+			  "assets/textures/Wood_03.png",
+			  "assets/textures/Wood_04.png" };
+
+		m_Textures = CreateScope<TextureArray>(textures);
 
 		m_Camera = Camera(glm::vec3{ 0., 0., -4. }, glm::vec3{ 0., 0., 1. });
 
@@ -70,6 +83,8 @@ namespace Radiant {
 
 	void Application::Run()
 	{
+		PushData pushData;
+
 		glm::mat4 rotation;
 
 		while (!m_Window->ShouldClose())
@@ -78,6 +93,7 @@ namespace Radiant {
 			float time = m_Window->Time();
 			float timestep = time - m_LastTime;
 			m_LastTime = time;
+			m_FrameCount++;
 
 			m_Camera.OnUpdate(timestep);
 			m_ShaderData.View = m_Camera.GetView();
@@ -98,15 +114,52 @@ namespace Radiant {
 			m_VertexBuffer->Bind(cmd);
 			m_IndexBuffer->Bind(cmd);
 
-			auto address = m_UniformBuffers[frame]->Address();
+			auto set = m_Textures->GetDescriptorSet();
+
+			vkCmdBindDescriptorSets(cmd,
+				VK_PIPELINE_BIND_POINT_GRAPHICS,
+				m_Pipeline->GetLayout(),
+				0, 1,
+				&set,
+				0, nullptr);
+
+			pushData.Uniform = m_UniformBuffers[frame]->Address();
+			pushData.Transform = rotation;
+			pushData.TexIndex = 0;
 
 			vkCmdPushConstants(
 				cmd,
 				m_Pipeline->GetLayout(),
-				VK_SHADER_STAGE_VERTEX_BIT,
+				VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
 				0,
-				sizeof(uint64_t),
-				&address);
+				sizeof(pushData),
+				&pushData);
+
+			vkCmdDrawIndexed(cmd, 6, 1, 0, 0, 0);
+
+			pushData.Transform = glm::translate(glm::mat4{1.}, {-2, 0, 0});
+			pushData.TexIndex = 1;
+
+			vkCmdPushConstants(
+				cmd,
+				m_Pipeline->GetLayout(),
+				VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
+				0,
+				sizeof(pushData),
+				&pushData);
+
+			vkCmdDrawIndexed(cmd, 6, 1, 0, 0, 0);
+
+			pushData.Transform = glm::translate(glm::mat4{ 1. }, { 2, 0, 0 });
+			pushData.TexIndex = 3;
+
+			vkCmdPushConstants(
+				cmd,
+				m_Pipeline->GetLayout(),
+				VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
+				0,
+				sizeof(pushData),
+				&pushData);
 
 			vkCmdDrawIndexed(cmd, 6, 1, 0, 0, 0);
 

@@ -19,6 +19,7 @@ namespace Radiant {
 
 		const std::string m_Filepath;
 
+		VkDescriptorSetLayout m_DescriptorSetLayout;
 		VkPipelineLayout m_PipelineLayout;
 		VkPipeline m_Pipeline;
 		VkShaderModule m_ShaderModule;

@@ -41,15 +41,40 @@ namespace Radiant {
 		vkDestroyShaderModule(device, m_ShaderModule, nullptr);
 		vkDestroyPipeline(device, m_Pipeline, nullptr);
 		vkDestroyPipelineLayout(device, m_PipelineLayout, nullptr);
+		vkDestroyDescriptorSetLayout(device, m_DescriptorSetLayout, nullptr);
 	}
 
 	void VulkanPipeline::CreatePipelineLayout()
 	{
 		auto device = VulkanDevice::Get().Device();
 
+		const VkDescriptorBindingFlags flags =
+			VK_DESCRIPTOR_BINDING_VARIABLE_DESCRIPTOR_COUNT_BIT;
+
+		VkDescriptorSetLayoutBindingFlagsCreateInfo bindingFlags{
+			.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO,
+			.bindingCount = 1,
+			.pBindingFlags = &flags
+		};
+
+		VkDescriptorSetLayoutBinding descLayoutBindingTex{
+			.descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
+			.descriptorCount = 4,
+			.stageFlags = VK_SHADER_STAGE_FRAGMENT_BIT
+		};
+
+		VkDescriptorSetLayoutCreateInfo setLayoutCI{
+			.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO,
+			.pNext = &bindingFlags,
+			.bindingCount = 1,
+			.pBindings = &descLayoutBindingTex
+		};
+
+		vkCreateDescriptorSetLayout(device, &setLayoutCI, nullptr, &m_DescriptorSetLayout);
+
 		VkPushConstantRange pushConstant
 		{
-			.stageFlags = VK_SHADER_STAGE_VERTEX_BIT,
+			.stageFlags = VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
 			.offset = 0,
 			.size = 4 * 4 * sizeof(float) * 2 // 2 float4x4 matrices
 		};
@@ -57,8 +82,8 @@ namespace Radiant {
 		VkPipelineLayoutCreateInfo pipelineLayoutInfo
 		{
 			.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO,
-			.setLayoutCount = 0, // Optional
-			.pSetLayouts = nullptr, // Optional
+			.setLayoutCount = 1, // Optional
+			.pSetLayouts = &m_DescriptorSetLayout, // Optional
 			.pushConstantRangeCount = 1, // Optional
 			.pPushConstantRanges = &pushConstant // Optional
 		};
@@ -123,13 +148,13 @@ namespace Radiant {
 		VkVertexInputBindingDescription vertexBinding
 		{
 			 .binding = 0,
-			 .stride = 5*sizeof(float),
+			 .stride = 4*sizeof(float),
 			 .inputRate = VK_VERTEX_INPUT_RATE_VERTEX
 		};
 		std::vector<VkVertexInputAttributeDescription> vertexAttributes
 		{
 			{.location = 0, .binding = 0, .format = VK_FORMAT_R32G32_SFLOAT, .offset = 0}, //Position
-			{.location = 1, .binding = 0, .format = VK_FORMAT_R32G32B32_SFLOAT, .offset = 8}, //Colour
+			{.location = 1, .binding = 0, .format = VK_FORMAT_R32G32_SFLOAT, .offset = 8}, //UV
 		};
 
 		VkPipelineVertexInputStateCreateInfo vertexInputInfo
