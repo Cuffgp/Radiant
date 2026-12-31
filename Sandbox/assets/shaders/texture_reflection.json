@@ -133,24 +133,53 @@
                                                     "binding": {"kind": "uniform", "offset": 64, "size": 64, "elementStride": 0}
                                                 },
                                                 {
-                                                    "name": "Transform",
+                                                    "name": "AmbientLight",
                                                     "type": {
-                                                        "kind": "matrix",
-                                                        "rowCount": 4,
-                                                        "columnCount": 4,
+                                                        "kind": "vector",
+                                                        "elementCount": 4,
                                                         "elementType": {
                                                             "kind": "scalar",
                                                             "scalarType": "float32"
                                                         },
                                                         "sizes": [
-                                                            {"kind": "uniform", "value": 64, "alignment": 4}
+                                                            {"kind": "uniform", "value": 16, "alignment": 4}
                                                         ]
                                                     },
-                                                    "binding": {"kind": "uniform", "offset": 128, "size": 64, "elementStride": 0}
+                                                    "binding": {"kind": "uniform", "offset": 128, "size": 16, "elementStride": 4}
+                                                },
+                                                {
+                                                    "name": "LightPosition",
+                                                    "type": {
+                                                        "kind": "vector",
+                                                        "elementCount": 4,
+                                                        "elementType": {
+                                                            "kind": "scalar",
+                                                            "scalarType": "float32"
+                                                        },
+                                                        "sizes": [
+                                                            {"kind": "uniform", "value": 16, "alignment": 4}
+                                                        ]
+                                                    },
+                                                    "binding": {"kind": "uniform", "offset": 144, "size": 16, "elementStride": 4}
+                                                },
+                                                {
+                                                    "name": "LightColour",
+                                                    "type": {
+                                                        "kind": "vector",
+                                                        "elementCount": 4,
+                                                        "elementType": {
+                                                            "kind": "scalar",
+                                                            "scalarType": "float32"
+                                                        },
+                                                        "sizes": [
+                                                            {"kind": "uniform", "value": 16, "alignment": 4}
+                                                        ]
+                                                    },
+                                                    "binding": {"kind": "uniform", "offset": 160, "size": 16, "elementStride": 4}
                                                 }
                                             ],
                                             "sizes": [
-                                                {"kind": "uniform", "value": 192, "alignment": 4}
+                                                {"kind": "uniform", "value": 176, "alignment": 4}
                                             ]
                                         },
                                         "sizes": [
@@ -179,7 +208,7 @@
                     {
                         "name": "input",
                         "stage": "vertex",
-                        "binding": {"kind": "varyingInput", "index": 0, "count": 2},
+                        "binding": {"kind": "varyingInput", "index": 0, "count": 3},
                         "type": {
                             "kind": "struct",
                             "name": "VSInput",
@@ -188,7 +217,7 @@
                                     "name": "Pos",
                                     "type": {
                                         "kind": "vector",
-                                        "elementCount": 2,
+                                        "elementCount": 3,
                                         "elementType": {
                                             "kind": "scalar",
                                             "scalarType": "float32"
@@ -199,6 +228,22 @@
                                     },
                                     "stage": "vertex",
                                     "binding": {"kind": "varyingInput", "index": 0}
+                                },
+                                {
+                                    "name": "Normal",
+                                    "type": {
+                                        "kind": "vector",
+                                        "elementCount": 3,
+                                        "elementType": {
+                                            "kind": "scalar",
+                                            "scalarType": "float32"
+                                        },
+                                        "sizes": [
+                                            {"kind": "varyingInput", "value": 1}
+                                        ]
+                                    },
+                                    "stage": "vertex",
+                                    "binding": {"kind": "varyingInput", "index": 1}
                                 },
                                 {
                                     "name": "UV",
@@ -214,11 +259,11 @@
                                         ]
                                     },
                                     "stage": "vertex",
-                                    "binding": {"kind": "varyingInput", "index": 1}
+                                    "binding": {"kind": "varyingInput", "index": 2}
                                 }
                             ],
                             "sizes": [
-                                {"kind": "varyingInput", "value": 2}
+                                {"kind": "varyingInput", "value": 3}
                             ]
                         }
                     }
@@ -279,7 +324,7 @@
                 {
                     "name": "input",
                     "stage": "vertex",
-                    "binding": {"kind": "varyingInput", "index": 0, "count": 2},
+                    "binding": {"kind": "varyingInput", "index": 0, "count": 3},
                     "type": {
                         "kind": "struct",
                         "name": "VSInput",
@@ -288,7 +333,7 @@
                                 "name": "Pos",
                                 "type": {
                                     "kind": "vector",
-                                    "elementCount": 2,
+                                    "elementCount": 3,
                                     "elementType": {
                                         "kind": "scalar",
                                         "scalarType": "float32"
@@ -299,6 +344,22 @@
                                 },
                                 "stage": "vertex",
                                 "binding": {"kind": "varyingInput", "index": 0}
+                            },
+                            {
+                                "name": "Normal",
+                                "type": {
+                                    "kind": "vector",
+                                    "elementCount": 3,
+                                    "elementType": {
+                                        "kind": "scalar",
+                                        "scalarType": "float32"
+                                    },
+                                    "sizes": [
+                                        {"kind": "varyingInput", "value": 1}
+                                    ]
+                                },
+                                "stage": "vertex",
+                                "binding": {"kind": "varyingInput", "index": 1}
                             },
                             {
                                 "name": "UV",
@@ -314,24 +375,24 @@
                                     ]
                                 },
                                 "stage": "vertex",
-                                "binding": {"kind": "varyingInput", "index": 1}
+                                "binding": {"kind": "varyingInput", "index": 2}
                             }
                         ],
                         "sizes": [
-                            {"kind": "varyingInput", "value": 2}
+                            {"kind": "varyingInput", "value": 3}
                         ]
                     }
                 }
             ],
             "result": {
                 "stage": "vertex",
-                "binding": {"kind": "varyingOutput", "index": 0},
+                "binding": {"kind": "varyingOutput", "index": 0, "count": 2},
                 "type": {
                     "kind": "struct",
                     "name": "VSOutput",
                     "fields": [
                         {
-                            "name": "sv_position",
+                            "name": "Position",
                             "type": {
                                 "kind": "vector",
                                 "elementCount": 4,
@@ -344,6 +405,22 @@
                                 ]
                             },
                             "semanticName": "SV_POSITION"
+                        },
+                        {
+                            "name": "Normal",
+                            "type": {
+                                "kind": "vector",
+                                "elementCount": 3,
+                                "elementType": {
+                                    "kind": "scalar",
+                                    "scalarType": "float32"
+                                },
+                                "sizes": [
+                                    {"kind": "varyingOutput", "value": 1}
+                                ]
+                            },
+                            "stage": "vertex",
+                            "binding": {"kind": "varyingOutput", "index": 0}
                         },
                         {
                             "name": "UV",
@@ -359,11 +436,11 @@
                                 ]
                             },
                             "stage": "vertex",
-                            "binding": {"kind": "varyingOutput", "index": 0}
+                            "binding": {"kind": "varyingOutput", "index": 1}
                         }
                     ],
                     "sizes": [
-                        {"kind": "varyingOutput", "value": 1}
+                        {"kind": "varyingOutput", "value": 2}
                     ]
                 }
             },
@@ -445,24 +522,53 @@
                                                     "binding": {"kind": "uniform", "offset": 64, "size": 64, "elementStride": 0}
                                                 },
                                                 {
-                                                    "name": "Transform",
+                                                    "name": "AmbientLight",
                                                     "type": {
-                                                        "kind": "matrix",
-                                                        "rowCount": 4,
-                                                        "columnCount": 4,
+                                                        "kind": "vector",
+                                                        "elementCount": 4,
                                                         "elementType": {
                                                             "kind": "scalar",
                                                             "scalarType": "float32"
                                                         },
                                                         "sizes": [
-                                                            {"kind": "uniform", "value": 64, "alignment": 4}
+                                                            {"kind": "uniform", "value": 16, "alignment": 4}
                                                         ]
                                                     },
-                                                    "binding": {"kind": "uniform", "offset": 128, "size": 64, "elementStride": 0}
+                                                    "binding": {"kind": "uniform", "offset": 128, "size": 16, "elementStride": 4}
+                                                },
+                                                {
+                                                    "name": "LightPosition",
+                                                    "type": {
+                                                        "kind": "vector",
+                                                        "elementCount": 4,
+                                                        "elementType": {
+                                                            "kind": "scalar",
+                                                            "scalarType": "float32"
+                                                        },
+                                                        "sizes": [
+                                                            {"kind": "uniform", "value": 16, "alignment": 4}
+                                                        ]
+                                                    },
+                                                    "binding": {"kind": "uniform", "offset": 144, "size": 16, "elementStride": 4}
+                                                },
+                                                {
+                                                    "name": "LightColour",
+                                                    "type": {
+                                                        "kind": "vector",
+                                                        "elementCount": 4,
+                                                        "elementType": {
+                                                            "kind": "scalar",
+                                                            "scalarType": "float32"
+                                                        },
+                                                        "sizes": [
+                                                            {"kind": "uniform", "value": 16, "alignment": 4}
+                                                        ]
+                                                    },
+                                                    "binding": {"kind": "uniform", "offset": 160, "size": 16, "elementStride": 4}
                                                 }
                                             ],
                                             "sizes": [
-                                                {"kind": "uniform", "value": 192, "alignment": 4}
+                                                {"kind": "uniform", "value": 176, "alignment": 4}
                                             ]
                                         },
                                         "sizes": [
@@ -491,13 +597,13 @@
                     {
                         "name": "inVert",
                         "stage": "fragment",
-                        "binding": {"kind": "varyingInput", "index": 0},
+                        "binding": {"kind": "varyingInput", "index": 0, "count": 2},
                         "type": {
                             "kind": "struct",
                             "name": "VSOutput",
                             "fields": [
                                 {
-                                    "name": "sv_position",
+                                    "name": "Position",
                                     "type": {
                                         "kind": "vector",
                                         "elementCount": 4,
@@ -510,6 +616,22 @@
                                         ]
                                     },
                                     "semanticName": "SV_POSITION"
+                                },
+                                {
+                                    "name": "Normal",
+                                    "type": {
+                                        "kind": "vector",
+                                        "elementCount": 3,
+                                        "elementType": {
+                                            "kind": "scalar",
+                                            "scalarType": "float32"
+                                        },
+                                        "sizes": [
+                                            {"kind": "varyingInput", "value": 1}
+                                        ]
+                                    },
+                                    "stage": "fragment",
+                                    "binding": {"kind": "varyingInput", "index": 0}
                                 },
                                 {
                                     "name": "UV",
@@ -525,11 +647,11 @@
                                         ]
                                     },
                                     "stage": "fragment",
-                                    "binding": {"kind": "varyingInput", "index": 0}
+                                    "binding": {"kind": "varyingInput", "index": 1}
                                 }
                             ],
                             "sizes": [
-                                {"kind": "varyingInput", "value": 1}
+                                {"kind": "varyingInput", "value": 2}
                             ]
                         }
                     }
@@ -590,13 +712,13 @@
                 {
                     "name": "inVert",
                     "stage": "fragment",
-                    "binding": {"kind": "varyingInput", "index": 0},
+                    "binding": {"kind": "varyingInput", "index": 0, "count": 2},
                     "type": {
                         "kind": "struct",
                         "name": "VSOutput",
                         "fields": [
                             {
-                                "name": "sv_position",
+                                "name": "Position",
                                 "type": {
                                     "kind": "vector",
                                     "elementCount": 4,
@@ -609,6 +731,22 @@
                                     ]
                                 },
                                 "semanticName": "SV_POSITION"
+                            },
+                            {
+                                "name": "Normal",
+                                "type": {
+                                    "kind": "vector",
+                                    "elementCount": 3,
+                                    "elementType": {
+                                        "kind": "scalar",
+                                        "scalarType": "float32"
+                                    },
+                                    "sizes": [
+                                        {"kind": "varyingInput", "value": 1}
+                                    ]
+                                },
+                                "stage": "fragment",
+                                "binding": {"kind": "varyingInput", "index": 0}
                             },
                             {
                                 "name": "UV",
@@ -624,11 +762,11 @@
                                     ]
                                 },
                                 "stage": "fragment",
-                                "binding": {"kind": "varyingInput", "index": 0}
+                                "binding": {"kind": "varyingInput", "index": 1}
                             }
                         ],
                         "sizes": [
-                            {"kind": "varyingInput", "value": 1}
+                            {"kind": "varyingInput", "value": 2}
                         ]
                     }
                 }

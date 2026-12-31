@@ -148,13 +148,14 @@ namespace Radiant {
 		VkVertexInputBindingDescription vertexBinding
 		{
 			 .binding = 0,
-			 .stride = 4*sizeof(float),
+			 .stride = 8*sizeof(float),
 			 .inputRate = VK_VERTEX_INPUT_RATE_VERTEX
 		};
 		std::vector<VkVertexInputAttributeDescription> vertexAttributes
 		{
-			{.location = 0, .binding = 0, .format = VK_FORMAT_R32G32_SFLOAT, .offset = 0}, //Position
-			{.location = 1, .binding = 0, .format = VK_FORMAT_R32G32_SFLOAT, .offset = 8}, //UV
+			{.location = 0, .binding = 0, .format = VK_FORMAT_R32G32B32_SFLOAT, .offset = 0}, // Position
+			{.location = 1, .binding = 0, .format = VK_FORMAT_R32G32B32_SFLOAT, .offset = 12}, // Normal
+			{.location = 2, .binding = 0, .format = VK_FORMAT_R32G32_SFLOAT, .offset = 24}, // UV
 		};
 
 		VkPipelineVertexInputStateCreateInfo vertexInputInfo

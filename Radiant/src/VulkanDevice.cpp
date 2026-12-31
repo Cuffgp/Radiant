@@ -74,11 +74,13 @@ namespace Radiant {
 		std::vector<VkExtensionProperties> instanceExtensions(instanceExtensionCount);
 		vkEnumerateInstanceExtensionProperties(nullptr, &instanceExtensionCount, instanceExtensions.data());
 
+		/*
 		std::println("Avalible Instance Extensions:");
 		for (const auto& extension : instanceExtensions)
 		{
 			std::println("\t {}", extension.extensionName);
 		}
+		*/
 
 		std::vector<const char*> requestedInstanceExtensions;
 		requestedInstanceExtensions.emplace_back("VK_KHR_surface");
@@ -90,11 +92,12 @@ namespace Radiant {
 		std::vector<VkLayerProperties> availableLayers(layerCount);
 		vkEnumerateInstanceLayerProperties(&layerCount, availableLayers.data());
 
+		/*
 		std::println("Avalible Layers:");
 		for (const auto& layer : availableLayers)
 		{
 			std::println("\t {}", layer.layerName);
-		}
+		*/
 
 		std::vector<const char*> enabledLayers
 		{

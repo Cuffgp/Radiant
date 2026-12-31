@@ -12,6 +12,7 @@ namespace Radiant {
 		~VulkanIndexBuffer();
 
 		void Bind(VkCommandBuffer cmd);
+		uint32_t GetIndexCount()  { return m_Size/sizeof(uint32_t); }
 	private:
 		uint32_t m_Size;
 		Scope<VulkanBuffer> m_Buffer;

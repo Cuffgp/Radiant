@@ -18,7 +18,12 @@ namespace Radiant {
 		~TextureArray();
 
 		VkDescriptorSet GetDescriptorSet() { return m_DescriptorSet; }
+
 	private:
+		Image CreateImage(uint32_t width, uint32_t height, void* data);
+		void CreateDescriptors();
+	private:
+		uint32_t m_TextureCount;
 		std::vector<std::string> m_Filepaths;
 		std::vector<Image> m_Images;
 

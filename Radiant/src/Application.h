@@ -14,12 +14,6 @@ namespace Radiant {
 	class Application
 	{
 	public:
-		struct ShaderData {
-			glm::mat4 View;
-			glm::mat4 Projection;
-			glm::mat4 Transform;
-		};
-	public:
 		Application();
 		~Application();
 
@@ -38,14 +32,13 @@ namespace Radiant {
 		Scope<Window> m_Window;
 		Scope<VulkanRenderer> m_Renderer;
 		Scope<VulkanPipeline> m_Pipeline;
-		Scope<VulkanVertexBuffer> m_VertexBuffer;
-		Scope<VulkanIndexBuffer> m_IndexBuffer;
+		Ref<VulkanVertexBuffer> m_VertexBuffer;
+		Ref<VulkanIndexBuffer> m_IndexBuffer;
 
 		Scope<TextureArray> m_Textures;
 
 		std::vector<Scope<VulkanBuffer>> m_UniformBuffers;
 
-		ShaderData m_ShaderData;
 		Camera m_Camera;
 
 	};

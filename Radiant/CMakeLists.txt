@@ -57,4 +57,5 @@ target_include_directories(Radiant
 		vendor/glm-1.0.3
 		vendor/stb
 		vendor/tinygltf-3.1.0
+		vendor/tiny_obj_loader
 )

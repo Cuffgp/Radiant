@@ -5,7 +5,6 @@ namespace Radiant {
 	VulkanVertexBuffer::VulkanVertexBuffer(void* data, uint32_t size):
 		m_Size(size)
 	{
-		// To do: Use a transfer buffer to a dedicated gpu resource
 
 		VulkanBuffer transferBuffer(
 			size,
